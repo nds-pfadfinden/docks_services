@@ -1,7 +1,7 @@
 version: '3'
 services:
   database:
-    image: pgautoupgrade/pgautoupgrade:latest
+    image: pgautoupgrade/pgautoupgrade:old_fix
     container_name: pretix_db
     environment:
       - POSTGRES_USER=pretix
