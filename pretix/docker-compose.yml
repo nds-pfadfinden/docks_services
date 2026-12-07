@@ -2,6 +2,8 @@ version: '3'
 services:
   database:
     image: pgautoupgrade/pgautoupgrade:old_fix
+    labels:
+      autoupdate: "true"
     container_name: pretix_db
     environment:
       - POSTGRES_USER=pretix
@@ -14,6 +16,8 @@ services:
 
   redis:
     image: redis:latest
+    labels:
+      autoupdate: "true"
     container_name: pretix_redis
     networks:
       - backend_stamm

@@ -3,6 +3,8 @@ version: '3'
 services:
   requesttracker:
     image: netsandbox/request-tracker:5.0
+    labels:
+      autoupdate: "true"
     container_name: requst_tracker
     restart: always
     ports:

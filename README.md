@@ -17,6 +17,14 @@ This directory is not tracked by git and will safed by general backups.
 Pretix a software for hosting ticket shops. We have using this Shop for a Registration of our LaPfiLa24. 
 The Data of all container are stored on the filesystem and not a docker volume. 
 
+The Pretix app image is built locally and is not automatically updated by Conti.
+
+## Automatic Docker image updates
+
+Conti checks running containers with the `autoupdate=true` label every night at 01:00 (Europe/Berlin).
+Its Compose configuration is in `conti/compose.yml`. Mailcow is intentionally excluded.
+Only services using registry images are labeled; the locally built Pretix app image is not.
+
 ## mailcow
 
 Mailcow is a postfix stack for handle E-Mails, provides IMAP and Webmailer.
