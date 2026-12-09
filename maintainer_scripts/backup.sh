@@ -14,7 +14,11 @@ backup_dirs () {
   # shellcheck disable=SC2124
   source_list=${source_list[@]:1}
 
-  /bin/tar -czf ${dest_path}  --totals ${source_list}
+  # Secrets of the Veranstaltungsabrechnung stay on docks and in the password manager,
+  # never in the same bucket as its database dumps (docs/betrieb.md, section 7).
+  /bin/tar -czf ${dest_path}  --totals \
+    --exclude='veranstaltungsabrechnung/.env.production' \
+    ${source_list}
 
 }
 
