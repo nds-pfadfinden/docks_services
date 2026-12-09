@@ -36,6 +36,18 @@ The mail server configuration can be accessed at the Hostname mailcow.pfadfinder
 On this Homepage the Maildomains can be configure. 
 Every Maildomains needs a MX Record on 'mailcow.pfadfinderei.de'
 
+## Veranstaltungsabrechnung (abrechnung.nds.pfadfinden.de)
+
+Event billing application of the BdP LV Niedersachsen with hitobito integration.
+The application itself is not part of this repository: it lives in the private repository
+nds-pfadfinden/VeranstaltungsAbrechnung and is cloned to `/opt/veranstaltungsabrechnung`
+(secrets in `.env.production` there, never in git). The full operating manual is `docs/betrieb.md` in that repository.
+
+This repository only contains the systemd unit `systemd_services/abrechnung.service` and the nginx
+configuration `nginx_conf/10_abrechnung.conf` with `nginx_conf/abrechnung-proxy.inc`.
+The application listens on `127.0.0.1:8090` only; nginx terminates TLS.
+Its images are built locally or pinned and are not labeled for Conti auto-updates; updates follow `docs/betrieb.md`.
+
 ## Pfaditag Linktree
 
 For the Pfaditag we needed a Linktree.

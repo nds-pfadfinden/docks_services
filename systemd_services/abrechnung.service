@@ -1,0 +1,15 @@
+[Unit]
+Description=Veranstaltungsabrechnung LV Niedersachsen
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=dockworker
+RemainAfterExit=true
+WorkingDirectory=/opt/veranstaltungsabrechnung
+ExecStart=/opt/veranstaltungsabrechnung/bin/prod up -d --remove-orphans
+ExecStop=/opt/veranstaltungsabrechnung/bin/prod down
+
+[Install]
+WantedBy=multi-user.target
