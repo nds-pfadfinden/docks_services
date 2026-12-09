@@ -68,10 +68,13 @@ sudo systemctl daemon-reload
 
 # Nginx configs
 
-If nginx configuration is required for the services in the docks, they are defived in nginx_conf. 
-To define them at nginx create a link:
-'''
- link -s -v /opt/docks_services/nginx_conf/<name>.conf /etc/nginx/sites-available/<name>.conf
+If nginx configuration is required for the services in the docks, they are defined in nginx_conf.
+`/etc/nginx/nginx.conf` includes `/opt/docks_services/nginx_conf/*.conf` directly, so a new `<name>.conf` is active after `git pull` and a reload:
 
 '''
-Now the site can be activated.
+sudo nginx -t && sudo systemctl reload nginx
+'''
+
+Do not additionally link these files into `sites-available`/`sites-enabled`: nginx would load them twice.
+Files with another extension (e.g. `*.inc`) are not loaded automatically and can be used with `include`.
+When certbot adds HTTPS (`sudo certbot --nginx -d <domain>`), it edits the file here; commit that change.
